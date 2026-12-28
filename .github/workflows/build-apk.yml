@@ -21,6 +21,9 @@ on:
           - release
           - both
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Test & Build APK
@@ -59,31 +62,19 @@ jobs:
           else
             CHOICE="debug"
           fi
+
           echo "choice=$CHOICE" >> "$GITHUB_OUTPUT"
+
           if [ "$CHOICE" = "debug" ] || [ "$CHOICE" = "both" ]; then
             echo "build_debug=true" >> "$GITHUB_OUTPUT"
           else
             echo "build_debug=false" >> "$GITHUB_OUTPUT"
           fi
+
           if [ "$CHOICE" = "release" ] || [ "$CHOICE" = "both" ]; then
             echo "build_release=true" >> "$GITHUB_OUTPUT"
           else
             echo "build_release=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Decode debug keystore if needed
-        if: steps.build_flags.outputs.build_debug == 'true'
-        run: |
-          if [ ! -f debug.keystore ]; then
-            keytool -genkeypair -v \
-              -keystore debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
           fi
 
       - name: Build Debug APK
@@ -94,7 +85,7 @@ jobs:
         if: steps.build_flags.outputs.build_debug == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: slatecalc-debug-apk
+          name: novacalc-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -109,7 +100,7 @@ jobs:
         shell: bash
         run: |
           if [ -n "$KEYSTORE_B64" ] && [ -n "$STORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
-            echo "$KEYSTORE_B64" | base64 --decode > "${GITHUB_WORKSPACE}/my-upload-key.jks"
+            printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 --decode > "${GITHUB_WORKSPACE}/my-upload-key.jks"
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
@@ -121,6 +112,7 @@ jobs:
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew assembleRelease --stacktrace
 
@@ -128,7 +120,7 @@ jobs:
         if: steps.build_flags.outputs.build_release == 'true' && steps.release_secrets.outputs.configured == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: slatecalc-release-apk
+          name: novacalc-release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
