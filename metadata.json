@@ -1,0 +1,6 @@
+{
+  "name": "SlateCalc",
+  "description": "100% offline precision calculator with Standard, Scientific, Programmer, Date & Time, Unit Converters, and Personal Finance tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

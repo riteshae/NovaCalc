@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">SlateCalc</string>
+
+    <!-- Modes -->
+    <string name="mode_standard">Standard</string>
+    <string name="mode_scientific">Scientific</string>
+    <string name="mode_programmer">Programmer</string>
+    <string name="mode_datetime">Date &amp; Time</string>
+    <string name="mode_converter">Converters</string>
+    <string name="mode_finance">Finance</string>
+
+    <!-- Actions & Labels -->
+    <string name="action_history">History</string>
+    <string name="action_constants">Constants</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_export_json">Export JSON</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_import_json">Import JSON</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="action_reuse">Reuse</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+
+    <!-- Errors -->
+    <string name="error_divide_by_zero">Cannot divide by zero</string>
+    <string name="error_invalid_input">Invalid input</string>
+    <string name="error_overflow">Overflow</string>
+    <string name="error_syntax">Syntax error</string>
+
+    <!-- Offline badge -->
+    <string name="badge_offline_verified">100% Offline • Zero Network Permissions</string>
+    <string name="label_local_estimate">Local math estimate only — not financial advice</string>
+
+    <!-- Empty states -->
+    <string name="empty_history_title">No calculations yet</string>
+    <string name="empty_history_subtitle">Results you evaluate appear here and stay strictly on your device.</string>
+    <string name="empty_constants_title">No saved constants</string>
+    <string name="empty_constants_subtitle">Save personal values like tax_rate or sqm_factor to reuse inside expressions.</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_open_history">Open history sheet</string>
+    <string name="cd_open_constants">Open custom constants</string>
+    <string name="cd_open_settings">Open settings</string>
+    <string name="cd_swap_units">Swap units</string>
+    <string name="cd_copy_result">Copy result</string>
+    <string name="cd_share_summary">Share summary</string>
+</resources>
